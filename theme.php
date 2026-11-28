@@ -15,11 +15,15 @@ if (isset($pdo) && $pdo instanceof PDO) {
     try {
         $stmt = $pdo->query("SELECT setting_key, setting_value FROM site_settings WHERE setting_key IN ('theme_primary_color','theme_secondary_color','theme_bg_color','theme_text_color')");
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            if (!empty($row['setting_value'])) {
+            // Só aceita cores hexadecimais válidas (#fff, #ffffff, #ffffffff).
+            // Qualquer outra coisa é ignorada para não injetar CSS arbitrário.
+            if (!empty($row['setting_value']) && preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $row['setting_value'])) {
                 $colors[$row['setting_key']] = $row['setting_value'];
             }
         }
-    } catch (PDOException $e) {}
+    } catch (PDOException $e) {
+        error_log("theme.php: " . $e->getMessage());
+    }
 }
 ?>
 :root {

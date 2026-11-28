@@ -59,7 +59,8 @@ if (isset($pdo)) {
                 $error_message = "Liga não encontrada.";
                 $selected_league_id = null;             }
         } catch (PDOException $e) {
-            $error_message = "Erro ao buscar nome da liga: " . $e->getMessage();
+            error_log("index.php (liga): " . $e->getMessage());
+            $error_message = "Não foi possível carregar a liga selecionada.";
             $selected_league_id = null;         }
     }
 
@@ -152,7 +153,7 @@ try {
     $total_matches = (int)$stmt_count->fetchColumn();
     $total_pages = ceil($total_matches / $homepage_matches_limit);
 } catch (PDOException $e) {
-    if(empty($error_message)) { $error_message = "Erro ao buscar jogos: " . $e->getMessage(); }
+    if(empty($error_message)) { $error_message = "Não foi possível carregar os jogos no momento."; }
     error_log("PDOException fetching matches in index.php: " . $e->getMessage());
 }
     

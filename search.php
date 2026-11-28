@@ -49,7 +49,8 @@ if (isset($_GET['query'])) {
                 $search_message = "Nenhum jogo encontrado para <strong>" . htmlspecialchars($search_query) . "</strong>.";
             }
         } catch (PDOException $e) {
-            $search_message = "Erro ao realizar a busca: " . $e->getMessage();
+            error_log("search.php: " . $e->getMessage());
+            $search_message = "Não foi possível realizar a busca no momento. Tente novamente.";
         }
     } else {
         $search_message = "Por favor, digite um termo para buscar.";

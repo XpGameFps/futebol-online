@@ -60,10 +60,12 @@ if ($match_id > 0) {
             $page_specific_title = "Jogo não encontrado";
         }
     } catch (PDOException $e) {
-        $error_message = "Erro ao buscar detalhes do jogo: ".$e->getMessage();
+        error_log("match.php: " . $e->getMessage());
+        $error_message = "Não foi possível carregar os detalhes do jogo no momento.";
         $page_specific_title = "Erro ao buscar jogo";
     } catch (Exception $e) {
-        $error_message = "Erro geral ao processar dados do jogo: ".$e->getMessage();
+        error_log("match.php: " . $e->getMessage());
+        $error_message = "Ocorreu um erro ao processar os dados do jogo.";
         $page_specific_title = "Erro";
     }
 } else {
