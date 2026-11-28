@@ -168,23 +168,26 @@ if ($is_homepage) {
     <link rel="stylesheet" href="theme.php">
     <style>
     <?php
-    // CSS dinâmico das cores do tema
+    // CSS dinâmico das cores do tema (o admin pode personalizar via Configurações)
     $theme_colors = [
-        'theme_primary_color' => '#00ff00',
-        'theme_secondary_color' => '#0d0d0d', 
-        'theme_bg_color' => '#1a1a1a',
-        'theme_text_color' => '#e0e0e0',
+        'theme_primary_color' => '#00e676',
+        'theme_secondary_color' => '#0d0d0d',
+        'theme_bg_color' => '#121212',
+        'theme_text_color' => '#e8e8e8',
     ];
-    
+
     if (isset($pdo) && $pdo instanceof PDO) {
         try {
             $stmt_theme = $pdo->query("SELECT setting_key, setting_value FROM site_settings WHERE setting_key IN ('theme_primary_color','theme_secondary_color','theme_bg_color','theme_text_color')");
             while ($row = $stmt_theme->fetch(PDO::FETCH_ASSOC)) {
-                if (!empty($row['setting_value'])) {
+                // Só aceita cores hexadecimais válidas, para não injetar CSS arbitrário.
+                if (!empty($row['setting_value']) && preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/', $row['setting_value'])) {
                     $theme_colors[$row['setting_key']] = $row['setting_value'];
                 }
             }
-        } catch (PDOException $e) {}
+        } catch (PDOException $e) {
+            error_log("header.php (theme): " . $e->getMessage());
+        }
     }
     ?>
     :root {
@@ -193,26 +196,6 @@ if ($is_homepage) {
         --bg-color: <?php echo $theme_colors['theme_bg_color']; ?>;
         --text-color: <?php echo $theme_colors['theme_text_color']; ?>;
     }
-    
-    body { background-color: var(--bg-color) !important; color: var(--text-color) !important; }
-    .site-header { background-color: var(--secondary-color) !important; border-bottom-color: var(--primary-color) !important; }
-    .logo-area .logo-text { color: var(--text-color) !important; }
-    .logo-area .logo-accent { color: var(--primary-color) !important; }
-    .main-navigation a { color: var(--text-color) !important; }
-    .main-navigation a:hover, .main-navigation a.active { color: var(--secondary-color) !important; background-color: var(--primary-color) !important; }
-    .search-area input[type="search"] { border-color: var(--primary-color) !important; background-color: var(--secondary-color) !important; color: var(--text-color) !important; }
-    .search-area button[type="submit"] { background-color: var(--primary-color) !important; color: var(--secondary-color) !important; border-color: var(--primary-color) !important; }
-    .leagues-menu-button { color: var(--primary-color) !important; }
-    .leagues-dropdown-content { background-color: var(--bg-color) !important; border-color: var(--primary-color) !important; }
-    .leagues-dropdown-content li a { color: var(--text-color) !important; }
-    .leagues-dropdown-content li a:hover { background-color: var(--primary-color) !important; color: var(--secondary-color) !important; }
-    .admin-panel-link { background-color: var(--primary-color) !important; color: var(--secondary-color) !important; }
-    .page-title, .section-title { color: var(--primary-color) !important; }
-    .tv-channels-slider { background-color: var(--secondary-color) !important; border-top-color: var(--primary-color) !important; border-bottom-color: var(--primary-color) !important; }
-    .channel-item { background-color: var(--secondary-color) !important; border-color: var(--primary-color) !important; color: var(--text-color) !important; }
-    .site-footer-main { background: var(--secondary-color) !important; color: var(--text-color) !important; }
-    .button, button, input[type=submit] { background: var(--primary-color) !important; color: var(--secondary-color) !important; border: 1px solid var(--primary-color) !important; }
-    a { color: var(--primary-color) !important; }
     </style>
 </head>
 <body>

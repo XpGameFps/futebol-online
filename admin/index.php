@@ -193,6 +193,44 @@ if (isset($pdo)) {
             <?php require_once 'templates/navigation.php'; ?>
             <div class="main-content">
                 <h1>Painel Administrativo - Jogos</h1>
+
+                <?php
+                // Resumo rápido do painel (contagens simples, sem impacto se falharem).
+                $admin_stats = ['matches' => null, 'channels' => null, 'online' => null, 'reports' => null];
+                if (isset($pdo)) {
+                    try {
+                        $admin_stats['matches'] = (int) $pdo->query("SELECT COUNT(*) FROM matches WHERE match_time >= NOW()")->fetchColumn();
+                    } catch (PDOException $e) { error_log("admin/index.php stats (matches): " . $e->getMessage()); }
+                    try {
+                        $admin_stats['channels'] = (int) $pdo->query("SELECT COUNT(*) FROM tv_channels")->fetchColumn();
+                    } catch (PDOException $e) { error_log("admin/index.php stats (channels): " . $e->getMessage()); }
+                    try {
+                        $admin_stats['online'] = (int) $pdo->query("SELECT COUNT(*) FROM active_sessions WHERE last_activity >= DATE_SUB(NOW(), INTERVAL 5 MINUTE)")->fetchColumn();
+                    } catch (PDOException $e) { error_log("admin/index.php stats (online): " . $e->getMessage()); }
+                    try {
+                        $admin_stats['reports'] = (int) $pdo->query("SELECT COUNT(*) FROM player_reports WHERE status = 'new'")->fetchColumn();
+                    } catch (PDOException $e) { error_log("admin/index.php stats (reports): " . $e->getMessage()); }
+                }
+                ?>
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-label">Próximos jogos</div>
+                        <div class="admin-stat-value"><?php echo $admin_stats['matches'] !== null ? $admin_stats['matches'] : '—'; ?></div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-label">Canais cadastrados</div>
+                        <div class="admin-stat-value accent"><?php echo $admin_stats['channels'] !== null ? $admin_stats['channels'] : '—'; ?></div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-label">Usuários online agora</div>
+                        <div class="admin-stat-value accent"><?php echo $admin_stats['online'] !== null ? $admin_stats['online'] : '—'; ?></div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-label">Reportes pendentes</div>
+                        <div class="admin-stat-value"><?php echo $admin_stats['reports'] !== null ? $admin_stats['reports'] : '—'; ?></div>
+                    </div>
+                </div>
+
                 <?php if (!empty($message)): ?>
                     <div class="message"><?php echo $message; ?></div>
                 <?php endif; ?>
@@ -835,18 +873,22 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
                 document.addEventListener('DOMContentLoaded', function() {
-            const homeTeamSelect = document.getElementById('home_team_id');
+            // IDs do formulário "Adicionar Novo Jogo" (templates/add_match_form.php).
+            const homeTeamSelect = document.getElementById('home_team_id_form');
             if (homeTeamSelect) {
+                homeTeamSelect.setAttribute('data-search-placeholder', 'Buscar time da casa...');
                 makeSelectSearchable(homeTeamSelect);
             }
 
-            const awayTeamSelect = document.getElementById('away_team_id');
+            const awayTeamSelect = document.getElementById('away_team_id_form');
             if (awayTeamSelect) {
+                awayTeamSelect.setAttribute('data-search-placeholder', 'Buscar time visitante...');
                 makeSelectSearchable(awayTeamSelect);
             }
 
-            const leagueSelect = document.getElementById('league_id');
+            const leagueSelect = document.getElementById('league_id_form');
             if (leagueSelect) {
+                leagueSelect.setAttribute('data-search-placeholder', 'Buscar liga...');
                 makeSelectSearchable(leagueSelect);
             }
 

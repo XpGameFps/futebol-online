@@ -4,10 +4,10 @@ header('Content-Type: text/css; charset=UTF-8');
 require_once __DIR__ . '/config.php';
 
 $default_colors = [
-    'theme_primary_color' => '#00ff00',
-    'theme_secondary_color' => '#0d0d0d', 
-    'theme_bg_color' => '#1a1a1a',
-    'theme_text_color' => '#e0e0e0',
+    'theme_primary_color' => '#00e676',
+    'theme_secondary_color' => '#0d0d0d',
+    'theme_bg_color' => '#121212',
+    'theme_text_color' => '#e8e8e8',
 ];
 $colors = $default_colors;
 
@@ -26,118 +26,16 @@ if (isset($pdo) && $pdo instanceof PDO) {
     }
 }
 ?>
+/*
+ * Define apenas as variáveis de cor do tema (personalizáveis em
+ * admin > Configurações). O design em si (sombras, gradientes,
+ * espaçamentos, etc.) vive em css/style.css, que já consome
+ * estas mesmas variáveis — por isso aqui não usamos !important
+ * nem redeclaramos seletores: isso sobrescreveria o design novo.
+ */
 :root {
     --primary-color: <?php echo $colors['theme_primary_color']; ?>;
     --secondary-color: <?php echo $colors['theme_secondary_color']; ?>;
     --bg-color: <?php echo $colors['theme_bg_color']; ?>;
     --text-color: <?php echo $colors['theme_text_color']; ?>;
-}
-
-/* === ESTRUTURA GERAL === */
-body {
-    background-color: var(--bg-color) !important;
-    color: var(--text-color) !important;
-}
-
-/* === HEADER === */
-.site-header {
-    background-color: var(--secondary-color) !important;
-    border-bottom-color: var(--primary-color) !important;
-    color: var(--text-color) !important;
-}
-
-.logo-area .logo-text {
-    color: var(--text-color) !important;
-}
-.logo-area .logo-accent {
-    color: var(--primary-color) !important;
-}
-
-.main-navigation a {
-    color: var(--text-color) !important;
-}
-.main-navigation a:hover, .main-navigation a.active {
-    color: var(--secondary-color) !important;
-    background-color: var(--primary-color) !important;
-}
-
-.search-area input[type="search"] {
-    border-color: var(--primary-color) !important;
-    background-color: var(--secondary-color) !important;
-    color: var(--text-color) !important;
-}
-.search-area button[type="submit"] {
-    background-color: var(--primary-color) !important;
-    color: var(--secondary-color) !important;
-    border-color: var(--primary-color) !important;
-}
-
-.leagues-menu-button {
-    color: var(--primary-color) !important;
-}
-.leagues-dropdown-content {
-    background-color: var(--bg-color) !important;
-    border-color: var(--primary-color) !important;
-}
-.leagues-dropdown-content li a {
-    color: var(--text-color) !important;
-}
-.leagues-dropdown-content li a:hover {
-    background-color: var(--primary-color) !important;
-    color: var(--secondary-color) !important;
-}
-
-.admin-panel-link {
-    background-color: var(--primary-color) !important;
-    color: var(--secondary-color) !important;
-}
-
-/* === TÍTULOS === */
-.page-title, .section-title {
-    color: var(--primary-color) !important;
-}
-
-/* === CANAIS DE TV === */
-.tv-channels-slider {
-    background-color: var(--secondary-color) !important;
-    border-top-color: var(--primary-color) !important;
-    border-bottom-color: var(--primary-color) !important;
-}
-
-.channel-item {
-    background-color: var(--secondary-color) !important;
-    border-color: var(--primary-color) !important;
-    color: var(--text-color) !important;
-}
-
-/* === FOOTER === */
-.site-footer-main {
-    background: var(--secondary-color) !important;
-    color: var(--text-color) !important;
-}
-
-.footer-social a {
-    transition: opacity 0.3s;
-}
-.footer-social a:hover {
-    opacity: 0.7;
-}
-
-/* === BOTÕES GERAIS === */
-.button, button, input[type=submit] {
-    background: var(--primary-color) !important;
-    color: var(--secondary-color) !important;
-    border: 1px solid var(--primary-color) !important;
-}
-.button:hover, button:hover, input[type=submit]:hover {
-    background: var(--text-color) !important;
-    color: var(--bg-color) !important;
-}
-
-/* === LINKS === */
-a {
-    color: var(--primary-color) !important;
-}
-a:hover {
-    opacity: 0.8;
 }

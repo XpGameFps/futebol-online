@@ -102,57 +102,66 @@ require_once 'templates/header.php'; ?>
     <link rel="stylesheet" href="css/style.css">
     <style>
     .report-issue-button {
-        background-color: red;
-        color: white;
-        padding: 10px 15px;
-        border: none;
-        border-radius: 5px;
+        background-color: transparent;
+        color: var(--text-muted);
+        padding: 9px 16px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
         cursor: pointer;
-        font-size: 14px;
-        margin-top: 10px;
-        display: block;         width: fit-content;         margin-left: auto;         margin-right: auto;     }
+        font-size: 0.85em;
+        font-weight: 600;
+        margin-top: 14px;
+        display: block;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+        transition: all var(--transition-fast);
+    }
     .report-issue-button:hover {
-        background-color: darkred;
+        border-color: var(--danger-color);
+        color: var(--danger-color);
     }
     .report-issue-button:disabled {
-        background-color: #ccc;
+        opacity: 0.5;
         cursor: not-allowed;
     }
     .report-feedback {
         margin-top: 5px;
         font-size: 0.9em;
+        text-align: center;
     }
-    .report-feedback.success {
-        color: green;
-    }
-    .report-feedback.error {
-        color: red;
-    }
+    .report-feedback.success { color: var(--primary-color); }
+    .report-feedback.error { color: var(--danger-color); }
 
-        .tv-player-area-wrapper {         display: flex;
+    .tv-player-area-wrapper {
+        display: flex;
         justify-content: space-between;
         align-items: flex-start;
         margin-bottom: 20px;
+        gap: 15px;
     }
 
-    .player-side-ad {         width: 160px;
+    .player-side-ad {
+        width: 160px;
         display: flex;
         justify-content: center;
         align-items: center;
         overflow: hidden;
-                    }
-
-    .player-side-ad.left-ad {         margin-right: 15px;
     }
 
-    .player-side-ad.right-ad {         margin-left: 15px;
+    .player-side-ad.left-ad { margin-right: 15px; }
+    .player-side-ad.right-ad { margin-left: 15px; }
+    .player-container-main { flex-grow: 1; min-width: 0; }
+
+    .player-container-main iframe {
+        width: 100%;
+        min-height: 450px;
+        border: none;
     }
 
-    .player-container-main {         flex-grow: 1;
-    }
-
-    .player-container-main iframe {         width: 100%;
-        min-height: 450px;         border: none;
+    @media (max-width: 767px) {
+        .tv-player-area-wrapper { flex-direction: column; }
+        .player-side-ad { display: none; }
     }
     </style>
 </head>
