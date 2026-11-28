@@ -125,133 +125,135 @@ require_once 'templates/header.php';
     <?php if (!empty($meta_keywords_content)): ?><meta name="keywords" content="<?php echo $meta_keywords_content; ?>"><?php endif; ?>
     <link rel="stylesheet" href="css/style.css">
     <style>
-        
+        /* Estilos específicos da página de jogo, usando as variáveis
+           do design system (css/style.css) em vez de cores fixas. */
+        .match-details {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
         .match-header-teams {
             display: flex;
             justify-content: space-around;
             align-items: center;
-            margin-bottom: 20px; 
+            margin-bottom: 20px;
             padding: 10px;
-            
-            border-radius: 5px;
+            border-radius: var(--radius-md);
         }
         .match-header-team-info {
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            flex-basis: 35%; 
+            flex-basis: 35%;
         }
         .match-header-team-info img.team-logo-md {
             max-height: 80px;
-            max-width: 80px; 
-            margin-bottom: 10px; 
+            max-width: 80px;
+            margin-bottom: 10px;
             object-fit: contain;
         }
         .match-header-team-info .team-name-md {
-            font-size: 1.5em;
-            font-weight: bold;
+            font-size: 1.4em;
+            font-weight: 800;
             color: #fff;
         }
         .match-header-vs {
-            font-size: 1.8em; 
-            font-weight: bold;
-            color: #00ff00;
+            font-size: 1.6em;
+            font-weight: 800;
+            color: var(--primary-color);
             flex-basis: 10%;
         }
         .match-page-cover-banner {
             width: 100%;
-            max-height: 300px; 
+            max-height: 320px;
             object-fit: cover;
-            margin-bottom: 25px; 
-            border-radius: 5px;
+            margin-bottom: 24px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
         }
-        .match-time-league { 
-            text-align:center;
-            font-size: 1.1em;
-            margin-bottom:20px; 
-            color: #ccc;
+        .match-time-league {
+            text-align: center;
+            font-size: 1.05em;
+            margin-bottom: 18px;
+            color: var(--text-muted);
+            font-weight: 600;
         }
         .match-description-full {
-            text-align:justify; 
-            margin-bottom:25px; 
-            line-height:1.7; 
-            background-color: rgba(0,0,0,0.1);
-            padding: 15px;
-            border-radius: 4px;
+            text-align: left;
+            margin-bottom: 0;
+            line-height: 1.7;
+            background-color: var(--surface-color-alt);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: var(--radius-md);
         }
 
-    .report-issue-button {
-        background-color: red;
-        color: white;
-        padding: 10px 15px;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-        font-size: 14px;
-        margin-top: 15px; 
-        margin-bottom: 10px;
-        display: block;
-        width: fit-content;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .report-issue-button:hover {
-        background-color: darkred;
-    }
-    .report-issue-button:disabled {
-        background-color: #ccc;
-        cursor: not-allowed;
-    }
-    .report-feedback {
-        margin-top: 5px;
-        font-size: 0.9em;
-        text-align: center; 
-    }
-    .report-feedback.success {
-        color: green;
-    }
-    .report-feedback.error {
-        color: red;
-    }
+        .report-issue-button {
+            background-color: transparent;
+            color: var(--text-muted);
+            padding: 9px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-top: 18px;
+            margin-bottom: 10px;
+            display: block;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            transition: all var(--transition-fast);
+        }
+        .report-issue-button:hover {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+        .report-issue-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .report-feedback {
+            margin-top: 5px;
+            font-size: 0.9em;
+            text-align: center;
+        }
+        .report-feedback.success { color: var(--primary-color); }
+        .report-feedback.error { color: var(--danger-color); }
 
-    
-    .match-player-area-wrapper {
-        display: flex;
-        justify-content: space-between; 
-        align-items: flex-start; 
-        margin-bottom: 20px; 
-    }
+        .match-player-area-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
 
-    .player-side-ad {
-        width: 160px; 
-        
-        
-        display: flex; 
-        justify-content: center;
-        align-items: center;
-        overflow: hidden; 
-    }
+        .player-side-ad {
+            width: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
 
-    .player-side-ad.left-ad {
-        margin-right: 15px; 
-    }
+        .player-container-main { flex-grow: 1; min-width: 0; }
 
-    .player-side-ad.right-ad {
-        margin-left: 15px; 
-    }
+        .player-container-main iframe {
+            width: 100%;
+            min-height: 450px;
+            border: none;
+        }
 
-    .player-container-main {
-        flex-grow: 1; 
-        
-    }
-
-    
-    .player-container-main iframe {
-        width: 100%;
-        min-height: 450px; 
-        border: none; 
-    }
+        @media (max-width: 767px) {
+            .match-player-area-wrapper { flex-direction: column; }
+            .player-side-ad { display: none; }
+            .match-header-team-info .team-name-md { font-size: 1.1em; }
+            .match-header-team-info img.team-logo-md { max-height: 56px; max-width: 56px; }
+        }
     </style>
 </head>
 <body>

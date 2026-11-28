@@ -272,7 +272,13 @@ require_once 'templates/header.php';
                                         </div>
                                     </div>
                                     <div class="match-card-time">
-                                        <?php echo htmlspecialchars(date('d/m H:i', strtotime($match['match_time']))); ?>
+                                        <?php
+                                        $match_ts = strtotime($match['match_time']);
+                                        $is_today = date('Y-m-d', $match_ts) === date('Y-m-d');
+                                        echo $is_today
+                                            ? 'HOJE ' . htmlspecialchars(date('H:i', $match_ts))
+                                            : htmlspecialchars(date('d/m H:i', $match_ts));
+                                        ?>
                                     </div>
                                 </div>
                             </a>
