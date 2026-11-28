@@ -37,7 +37,8 @@ if ($channel_id > 0) {
             $page_specific_title = "Canal não encontrado";
         }
     } catch (PDOException $e) {
-        $error_message = "Erro ao buscar detalhes do canal: " . $e->getMessage();
+        error_log("channel_player.php: " . $e->getMessage());
+        $error_message = "Não foi possível carregar os detalhes do canal no momento.";
         $page_specific_title = "Erro ao buscar canal";
     }
 } else {

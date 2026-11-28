@@ -144,11 +144,18 @@ CREATE TABLE `admins` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `admins`
+-- Dados da tabela `admins`
 --
-
-INSERT INTO `admins` (`id`, `username`, `password_hash`, `email`, `is_superadmin`, `created_at`) VALUES
-(5, 'admin', '$2y$10$cLGE596QyFSGcLKaSIAlYuDk7.JAJelg4o9Ad68fsy5.lQb5ik7oy', 'admin@admin.com', 1, '2025-07-11 14:06:43');
+-- POR SEGURANCA, nenhum administrador vem cadastrado neste arquivo.
+-- Crie o primeiro admin gerando um hash bcrypt proprio e rodando o INSERT.
+--
+-- 1) Gere o hash (troque SUA_SENHA_FORTE):
+--      php -r "echo password_hash('SUA_SENHA_FORTE', PASSWORD_BCRYPT), PHP_EOL;"
+--
+-- 2) Rode o INSERT com o hash gerado:
+--      INSERT INTO `admins` (`username`, `password_hash`, `email`, `is_superadmin`)
+--      VALUES ('seu_usuario', 'COLE_O_HASH_AQUI', 'seu@email.com', 1);
+--
 
 -- --------------------------------------------------------
 
@@ -622,7 +629,7 @@ ALTER TABLE `tv_channels`
 -- AUTO_INCREMENT de tabela `admins`
 --
 ALTER TABLE `admins`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 
 --
 -- AUTO_INCREMENT de tabela `banners`

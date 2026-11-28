@@ -60,7 +60,7 @@ try {
         echo json_encode($response);
         exit;
     }
-    $sql = "INSERT INTO item_reports (item_id, item_type, user_ip, status) VALUES (:item_id, :item_type, :user_ip, 'new')";
+    $sql = "INSERT INTO player_reports (item_id, item_type, user_ip, status) VALUES (:item_id, :item_type, :user_ip, 'new')";
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':item_id', $item_id, PDO::PARAM_INT);
     $stmt->bindParam(':item_type', $item_type, PDO::PARAM_STR);
@@ -72,7 +72,8 @@ try {
         $response['message'] = 'Erro ao salvar o reporte no banco de dados.';
     }
 } catch (PDOException $e) {
-    $response['message'] = 'Erro no banco de dados: ' . $e->getMessage();
+    error_log("report_item_issue.php: " . $e->getMessage());
+    $response['message'] = 'Erro ao processar o reporte. Tente novamente mais tarde.';
 }
 echo json_encode($response);
 ?>
